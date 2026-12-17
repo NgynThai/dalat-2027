@@ -520,11 +520,16 @@ const ICON = {
 
 function parseNum(v) {
   if (typeof v === "number") return v;
-  const s = String(v ?? "").trim();
-  if (!s) return 0;
-  const neg = /^[-−(]/.test(s);
-  const d = s.replace(/[^\d]/g, "");
-  return d ? (neg ? -1 : 1) * Number(d) : 0;
+  const raw = String(v ?? "").trim();
+  if (!raw) return 0;
+  const neg = /^[-−(]/.test(raw);
+  const s = raw.replace(/[^\d.,]/g, "");
+  if (!/\d/.test(s)) return 0;
+  const last = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
+  let int = s, dec = "";
+  if (last >= 0 && s.length - last - 1 !== 3) { int = s.slice(0, last); dec = s.slice(last + 1); }
+  const n = Number(int.replace(/[.,]/g, "") + (dec ? "." + dec : ""));
+  return (neg ? -1 : 1) * (isNaN(n) ? 0 : n);
 }
 function money(n) {
   const r = Math.round(Number(n) || 0);
@@ -548,7 +553,7 @@ const ddmm = date => { const p = vnParts(date); return `${String(p.d).padStart(2
 const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 function splitNames(v) {
   const s = String(v || "").trim();
-  if (!s || /^tất cả$/i.test(s) || /^all$/i.test(s)) return DATA.trip.thanhVien.slice();
+  if (!s || /^(tất cả|cả nhóm|all)$/i.test(s)) return DATA.trip.thanhVien.slice();
   return s.split(/[,;]/).map(x => x.trim()).filter(Boolean);
 }
 
