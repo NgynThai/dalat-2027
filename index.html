@@ -951,9 +951,9 @@ function renderCost() {
   $("#cost-sub").textContent = DATA.trip.giuQuy.length ? `Quỹ chung do ${DATA.trip.giuQuy.join(" và ")} giữ` : "Quỹ chung";
   $("#stats").innerHTML = `
     <div class="stat hero-stat"><div class="k">Budget</div><div class="v">${money(budget)}</div><div class="s">${DATA.trip.thanhVien.length} người</div></div>
-    <div class="stat"><div class="k">Đã thu</div><div class="v">${money(thu)}</div><div class="s">${thuPct}% số cam kết góp</div></div>
+    <div class="stat"><div class="k">Đã thu</div><div class="v">${money(thu)}</div><div class="s">${(commit || budget) - thu > 0 ? "Còn phải thu " + money((commit || budget) - thu) : "Đã thu đủ"}</div></div>
     <div class="stat"><div class="k">Đã chi</div><div class="v">${money(chi)}</div><div class="s">${DATA.chiPhi.length} khoản</div></div>
-    <div class="stat"><div class="k">Còn lại</div><div class="v" style="color:${conLai < 0 ? "var(--warn)" : "inherit"}">${money(conLai)}</div><div class="s">Quỹ đang giữ ${money(thu - chiQuy)}</div></div>`;
+    <div class="stat"><div class="k">Budget còn lại</div><div class="v" style="color:${conLai < 0 ? "var(--warn)" : "inherit"}">${money(conLai)}</div><div class="s">Quỹ đang giữ ${money(thu - chiQuy)}</div></div>`;
 
   $("#progress").innerHTML = `
     <div class="progress-top"><div><div class="tiny" style="font-weight:600">Đã dùng budget</div><b>${pct}%</b></div>
