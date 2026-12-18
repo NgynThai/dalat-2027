@@ -59,7 +59,8 @@
   .hero{box-shadow:0 18px 40px -24px rgba(20,42,36,.7)}
   .hero .eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
   .hero h1{font-size:34px;line-height:1.08;font-weight:800;margin:10px 0 6px;letter-spacing:-.02em}
-  .hero .dates{font-size:15px;opacity:.88}
+  .hero .dates{font-size:15px;opacity:.9;line-height:1.5}
+  .hero .dates-sub{font-size:14px;opacity:.85}
   .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(251,248,240,.16);border:1px solid rgba(251,248,240,.22)}
   .fog{position:absolute;inset:auto -40% 0 -40%;height:70%;pointer-events:none;
        background:radial-gradient(ellipse at 30% 60%,rgba(244,238,223,.32),transparent 55%),
@@ -682,7 +683,8 @@ function parseDate(ngay, gio = "00:00") {
   const p = n => String(n).padStart(2, "0");
   return new Date(`${y}-${p(m)}-${p(d)}T${p(hh)}:${p(mm)}:00+07:00`);
 }
-const WEEKDAYS = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const thuNgay = d => `${WEEKDAYS[vnParts(d).wd]}, ${ddmm(d)}`;
+const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 function vnParts(date) {
   const vn = new Date(date.getTime() + 7 * 3600e3);
   return { d: vn.getUTCDate(), m: vn.getUTCMonth() + 1, y: vn.getUTCFullYear(), wd: vn.getUTCDay() };
@@ -786,12 +788,12 @@ async function loadAll() {
     diaChi: info("Địa chỉ homestay"),
     mapsUrl: info("Link Google Maps"),
     checkIn: ci, checkOut: co,
-    ngayCheckIn: ddmm(parseDate(T.tuNgay)), ngayCheckOut: ddmm(parseDate(T.denNgay))
+    ngayCheckIn: thuNgay(parseDate(T.tuNgay)), ngayCheckOut: thuNgay(parseDate(T.denNgay))
   };
   if (!T.homestay.mapsUrl && T.homestay.ten) T.homestay.mapsUrl = mapsUrl(T.homestay.ten + ", " + T.homestay.diaChi);
   T.xe = {
-    di: { ...splitXe(info("Nhà xe đi / giờ xe")), ngay: dKhoi ? ddmm(parseDate(dKhoi)) : "" },
-    ve: { ...splitXe(info("Nhà xe về / giờ xe")), ngay: ddmm(parseDate(T.denNgay)) }
+    di: { ...splitXe(info("Nhà xe đi / giờ xe")), ngay: dKhoi ? thuNgay(parseDate(dKhoi)) : "" },
+    ve: { ...splitXe(info("Nhà xe về / giờ xe")), ngay: thuNgay(parseDate(T.denNgay)) }
   };
   T.lienHe = info("Liên hệ khẩn");
   Object.assign(T.homestay, { hotline: info("Hotline homestay"), wifi: info("Pass wifi"), toiSom: info("Tới sớm"), wc: info("WC chung") });
@@ -892,7 +894,7 @@ function avatarHTML(name, small = false) {
 function renderOverview() {
   const t = DATA.trip;
   const s = parseDate(t.tuNgay), e = parseDate(t.denNgay);
-  $("#hero-dates").textContent = `${WEEKDAYS[vnParts(s).wd]} ${ddmm(s)} – ${WEEKDAYS[vnParts(e).wd]} ${ddmm(e)}/${vnParts(e).y} · lên xe tối ${ddmm(new Date(t.khoiHanh))}`;
+  $("#hero-dates").innerHTML = `<div>${thuNgay(s)} – ${thuNgay(e)}</div><div class="dates-sub">Lên xe tối ${thuNgay(new Date(t.khoiHanh))}</div>`;
   $("#hero-eyebrow").textContent = t.ten;
 
   const h = t.homestay, hot = fmtPhone(h.hotline);
@@ -900,8 +902,8 @@ function renderOverview() {
     <div class="stay-name">${esc(h.ten)}</div>
     <div class="stay-addr">${esc(h.diaChi)}</div>
     <div class="kv-grid">
-      <div class="kv"><div class="k">Check-in</div><div class="v num">${esc(h.checkIn || "Chưa chốt")} <span class="tiny">· ${esc(h.ngayCheckIn)}</span></div></div>
-      <div class="kv"><div class="k">Check-out</div><div class="v num">${esc(h.checkOut || "Chưa chốt")} <span class="tiny">· ${esc(h.ngayCheckOut)}</span></div></div>
+      <div class="kv"><div class="k">Check-in</div><div class="v num">${esc(h.checkIn || "Chưa chốt")}</div><div class="tiny">${esc(h.ngayCheckIn)}</div></div>
+      <div class="kv"><div class="k">Check-out</div><div class="v num">${esc(h.checkOut || "Chưa chốt")}</div><div class="tiny">${esc(h.ngayCheckOut)}</div></div>
     </div>
     ${(h.wifi || h.toiSom || h.wc) ? `<div class="arrive">
       ${h.wifi ? `<div class="arr-row"><span class="ic">${svg(HI.wifi, 20)}</span><div style="flex:1;min-width:0"><div class="t2" style="margin:0">Pass wifi</div><div class="wifi">${esc(h.wifi)}</div></div><button class="copy-btn" id="wifi-copy">Copy</button></div>` : ""}
@@ -961,7 +963,7 @@ function tickCountdown() {
     const m = Math.floor(ms / 6e4); ms -= m * 6e4;
     const s = Math.floor(ms / 1e3);
     const p = x => String(x).padStart(2, "0");
-    el.innerHTML = `<div class="cd-label">Còn bao lâu nữa là lên xe (${FIXED.gioDemNguoc} · ${ddmm(start)})</div>
+    el.innerHTML = `<div class="cd-label">Còn bao lâu nữa là lên xe (${FIXED.gioDemNguoc} · ${thuNgay(start)})</div>
       <div class="cd-grid">
         <div class="cd-box"><b>${d}</b><span>ngày</span></div>
         <div class="cd-box"><b>${p(h)}</b><span>giờ</span></div>
