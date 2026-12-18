@@ -1187,7 +1187,10 @@ function renderCost() {
   renderExpenses();
 
   /* 5. Quyết toán: mỗi người 1 dòng kết quả, bấm để xem chi tiết */
-  $("#settle").innerHTML = settle.map(r => {
+  /* Quyết toán làm tròn tới nghìn (chia 3, chia 6 hay ra số lẻ như 333.333đ) */
+  const k = v => Math.round(v / 1000) * 1000;
+  $("#settle").innerHTML = settle.map(r0 => {
+    const r = { ...r0, du: k(r0.du), nop: k(r0.nop), ung: k(r0.ung), chiu: k(r0.chiu) };
     const pill = r.du > 0 ? `<span class="pill ok">Nhận lại ${money(r.du)}</span>`
                : r.du < 0 ? `<span class="pill due">Nộp thêm ${money(-r.du)}</span>`
                : `<span class="pill zero">Xong</span>`;
@@ -1200,7 +1203,7 @@ function renderCost() {
         <div><span>Phần phải chịu</span><b>${money(r.chiu)}</b></div>
       </div>
     </div>`;
-  }).join("") + `<p class="settle-note lines" style="padding-bottom:10px"><span><span class="nw">Số dư = Đã nộp + Đã ứng − Phần phải chịu</span></span><span><b style="color:var(--good)">Nhận lại</b>: quỹ trả lại cho bạn đó</span><span><b style="color:#7A5418">Nộp thêm</b>: cần đưa thêm vào quỹ</span></p>`;
+  }).join("") + `<p class="settle-note lines" style="padding-bottom:10px"><span><span class="nw">Số dư = Đã nộp + Đã ứng − Phần phải chịu</span></span><span>Làm tròn tới nghìn đồng</span><span><b style="color:var(--good)">Nhận lại</b>: quỹ trả lại cho bạn đó</span><span><b style="color:#7A5418">Nộp thêm</b>: cần đưa thêm vào quỹ</span></p>`;
   document.querySelectorAll(".qt-row").forEach(row => {
     const t = () => { const n = row.dataset.name; qtOpen.has(n) ? qtOpen.delete(n) : qtOpen.add(n); row.classList.toggle("open"); row.setAttribute("aria-expanded", row.classList.contains("open")); };
     row.onclick = t;
