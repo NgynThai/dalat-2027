@@ -275,6 +275,44 @@
   .lines > span{display:block}
   .settle-note{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.5}
 
+  /* ---------- CHI PHÍ (bản gọn) ---------- */
+  .f-label{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .f-big{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+  .fbar{display:flex;gap:2px;height:12px;border-radius:999px;overflow:hidden;background:var(--moss-100)}
+  .fbar > i{display:block;height:100%;transition:flex-grow .6s ease}
+  .f-c1{background:var(--moss-800)} .f-c2{background:#7FA97A} .f-c3{background:var(--moss-100)}
+  .f-legend{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:14px}
+  .f-legend div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .f-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .f-legend .f-c3{box-shadow:inset 0 0 0 1px var(--moss-300)}
+  .f-legend b{font-variant-numeric:tabular-nums}
+  .f-foot{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2);line-height:1.55}
+  .f-foot b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .list-card{padding:4px 16px}
+  .lrow{padding:12px 0}
+  .lrow + .lrow{border-top:1px solid #F0EADB}
+  .lrow-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .lrow-name{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .lrow-name .k{color:#B08A3E;display:inline-flex}
+  .lrow-val{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lrow-val b{color:var(--ink)}
+  .mbar{height:6px;border-radius:999px;background:var(--moss-100);overflow:hidden;margin-top:8px}
+  .mbar > i{display:block;height:100%;border-radius:999px;background:var(--moss-600);transition:width .6s ease}
+  .mbar.over > i{background:var(--warn)}
+  .pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pill.ok{background:var(--good-bg);color:var(--good)}
+  .pill.due{background:#F7EBD3;color:#7A5418}
+  .pill.zero{background:var(--cream-2);color:var(--ink-2);border:1px solid var(--line)}
+  .qt-row{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .qt-detail{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--cream-2);border:1px solid var(--line);font-size:13px}
+  .qt-row.open .qt-detail{display:block}
+  .qt-detail div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+  .qt-detail b{font-variant-numeric:tabular-nums}
+  .qt-chev{color:var(--ink-3);transition:transform .2s;display:inline-flex}
+  .qt-row.open .qt-chev{transform:rotate(180deg)}
+  .list-more{display:block;width:100%;padding:12px 0 10px;border-top:1px solid #F0EADB;font-size:13px;font-weight:600;color:var(--moss-700);text-align:center}
+  #exp-tools .chips{margin-bottom:4px}
+
   /* ---------- TAB BAR ---------- */
   .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:50;
           background:rgba(255,253,247,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -379,20 +417,12 @@ let DATA = {
         <p id="cost-sub">Quỹ chung</p>
         <p class="tiny" id="cost-updated" style="margin-top:4px"></p>
       </div>
-      <div class="wrap" style="margin-top:12px">
-        <div class="stats" id="stats"></div>
-        <div class="card progress-card" id="progress"></div>
-
-        <div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tt">Budget và đã chi theo hạng mục</span></div>
-        <div class="card" id="chart"></div>
-
-        <div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="tt">Khoản chi mới nhất</span></div>
-        <div class="chips" id="chips" role="tablist" aria-label="Lọc theo hạng mục"></div>
-        <div class="exp-sum" id="exp-sum"></div>
-        <div class="card" id="expenses" style="padding-top:6px;padding-bottom:10px"></div>
-
-        <div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="tt">Quyết toán từng người</span></div>
-        <div class="card" id="settle"></div>
+      <div class="wrap" id="cost-body" style="margin-top:12px;display:flex;flex-direction:column">
+        <div class="card fund-card" id="fund" style="order:0"></div>
+        <div class="blk" id="blk-gop" style="order:1"><div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-2-4.5"/></svg></span><span class="tt">Góp quỹ</span></div><div class="card list-card" id="gop"></div></div>
+        <div class="blk" id="blk-cat" style="order:2"><div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tt">Đã chi theo hạng mục</span></div><div class="card list-card" id="chart"></div></div>
+        <div class="blk" id="blk-exp" style="order:3"><div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="tt">Khoản chi gần đây</span></div><div id="exp-tools"></div><div class="card list-card" id="expenses"></div></div>
+        <div class="blk" id="blk-qt" style="order:4"><div class="sec-head"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="tt">Quyết toán</span></div><div class="card list-card" id="settle"></div></div>
       </div>
     </section>
   </main>
@@ -1081,102 +1111,135 @@ function updateTimelineState() {
 }
 
 /* ============================ TAB 3 ============================ */
-let expFilter = "Tất cả", expLimit = 8;
+let expFilter = "Tất cả", expAll = false, catOpen = false;
+const qtOpen = new Set();
 const HINH_THUC = { "cash": "Tiền mặt", "transfer": "Chuyển khoản", "thẻ": "Thẻ", "card": "Thẻ" };
+const keyIcon = n => DATA.trip.giuQuy.includes(n) ? `<span class="k" title="Giữ quỹ">${svg(ICON.key, 13)}</span>` : "";
 function renderCost() {
   const budgetBy = {}, spentBy = {};
   CATS.forEach(c => { budgetBy[c] = 0; spentBy[c] = 0; });
   DATA.nganSach.forEach(r => { const c = r["Hạng mục"]; budgetBy[c] = (budgetBy[c] || 0) + parseNum(r["Ngân sách"]); });
-  DATA.chiPhi.forEach(r => { const c = CATS.includes(r["Hạng mục"]) ? r["Hạng mục"] : "Khác"; spentBy[c] += parseNum(r["Số tiền"]); });
+  DATA.chiPhi.forEach(r => { const c = CATS.includes(r["Hạng mục"]) ? r["Hạng mục"] : "Khác"; spentBy[c] = (spentBy[c] || 0) + parseNum(r["Số tiền"]); });
 
   const settle = computeSettlement();
   const budget = Object.values(budgetBy).reduce((a, b) => a + b, 0) || settle.reduce((a, r) => a + r.camKet, 0);
-  const commit = settle.reduce((a, r) => a + r.camKet, 0);
+  const commit = settle.reduce((a, r) => a + r.camKet, 0) || budget;
   const thu = settle.reduce((a, r) => a + r.nop, 0);
   const chi = DATA.chiPhi.reduce((a, r) => a + parseNum(r["Số tiền"]), 0);
   const chiQuy = DATA.chiPhi.filter(r => /quỹ/i.test(r["Nguồn tiền"] || "")).reduce((a, r) => a + parseNum(r["Số tiền"]), 0);
-  const conLai = budget - chi;
-  const pct = budget ? Math.round(chi / budget * 100) : 0;
-  const thuPct = commit ? Math.round(thu / commit * 100) : 0;
+  const holding = thu - chiQuy, due = Math.max(0, commit - thu), conLai = budget - chi, tui = chi - chiQuy;
+  const keepers = DATA.trip.giuQuy;
 
-  $("#cost-sub").textContent = DATA.trip.giuQuy.length ? `Quỹ chung do ${DATA.trip.giuQuy.join(" và ")} giữ` : "Quỹ chung";
-  $("#stats").innerHTML = `
-    <div class="stat hero-stat"><div class="k">Budget</div><div class="v">${money(budget)}</div><div class="s">${DATA.trip.thanhVien.length} người</div></div>
-    <div class="stat"><div class="k">Đã thu</div><div class="v">${money(thu)}</div><div class="s">${(commit || budget) - thu > 0 ? "Còn phải thu " + money((commit || budget) - thu) : "Đã thu đủ"}</div></div>
-    <div class="stat"><div class="k">Đã chi</div><div class="v">${money(chi)}</div><div class="s">${DATA.chiPhi.length} khoản</div></div>
-    <div class="stat"><div class="k">Budget còn lại</div><div class="v" style="color:${conLai < 0 ? "var(--warn)" : "inherit"}">${money(conLai)}</div><div class="s">Quỹ đang giữ ${money(thu - chiQuy)}</div></div>`;
+  /* Trước giờ lên xe: Góp quỹ đứng thứ 2. Từ lúc lên xe: Quyết toán lên thay */
+  const started = now() >= new Date(DATA.trip.khoiHanh);
+  $("#blk-gop").style.order = started ? 4 : 1;
+  $("#blk-qt").style.order = started ? 1 : 4;
 
-  $("#progress").innerHTML = `
-    <div class="progress-top"><div><div class="tiny" style="font-weight:600">Đã dùng budget</div><b>${pct}%</b></div>
-      <div class="tiny" style="text-align:right">${money(chi)}<br>trên ${money(budget)}</div></div>
-    <div class="bar ${pct > 100 ? "over" : ""}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:0%" data-w="${Math.min(pct, 100)}"></i></div>`;
+  $("#cost-sub").textContent = keepers.length ? `Quỹ chung do ${keepers.join(" và ")} giữ` : "Quỹ chung";
 
-  const maxV = Math.max(...CATS.map(c => Math.max(budgetBy[c], spentBy[c])), 1);
-  $("#chart").innerHTML = `
-    <div class="legend"><span><i class="sw budget"></i>Budget</span><span><i class="sw spent"></i>Đã chi</span></div>
-    ${CATS.map(c => {
-      const b = budgetBy[c], s = spentBy[c], over = s > b && b > 0;
-      const p = b ? Math.round(s / b * 100) : 0;
-      return `<div class="cat-row" tabindex="0" role="button" aria-label="${c}: đã chi ${money(s)} trên budget ${money(b)}">
-        <div class="cat-top">
-          <div class="cat-name">${c}${over ? `<span class="over-tag">${svg(ICON.warn, 11)} Vượt</span>` : ""}</div>
-          <div class="cat-val"><b>${money(s)}</b> / ${money(b)}</div>
-        </div>
-        <div class="hbar budget" style="width:0%" data-w="${b / maxV * 100}"></div>
-        <div class="hbar spent ${over ? "over" : ""}" style="width:0%" data-w="${s / maxV * 100}"></div>
-        <div class="cat-detail"><span>Đã dùng <b>${p}%</b></span><span>${over ? "Vượt" : "Còn"} <b>${money(Math.abs(b - s))}</b></span><span><b>${DATA.chiPhi.filter(r => r["Hạng mục"] === c).length}</b> khoản</span></div>
-      </div>`;
-    }).join("")}`;
-  document.querySelectorAll(".cat-row").forEach(row => {
-    const toggle = () => { const on = row.classList.contains("active"); document.querySelectorAll(".cat-row").forEach(r => r.classList.remove("active")); if (!on) row.classList.add("active"); };
-    row.addEventListener("click", toggle);
-    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-  });
+  /* 1. Thẻ quỹ */
+  const seg = v => Math.max(0, v);
+  const anySeg = seg(chiQuy) + seg(holding) + seg(due) > 0;
+  $("#fund").innerHTML = `
+    <div class="f-label">Quỹ ${keepers.length ? esc(keepers.join(" và ")) + " " : ""}đang giữ</div>
+    <div class="f-big" style="color:${holding < 0 ? "var(--warn)" : "inherit"}">${money(holding)}</div>
+    <div class="fbar">${anySeg ? `<i class="f-c1" style="flex:${seg(chiQuy)} 0 0"></i><i class="f-c2" style="flex:${seg(holding)} 0 0"></i><i class="f-c3" style="flex:${seg(due)} 0 0"></i>` : ""}</div>
+    <div class="f-legend">
+      <div><span><i class="sw f-c1"></i>Đã chi từ quỹ</span><b>${money(chiQuy)}</b></div>
+      <div><span><i class="sw f-c2"></i>Đang giữ, chưa chi</span><b>${money(holding)}</b></div>
+      <div><span><i class="sw f-c3"></i>Còn phải thu</span><b>${money(due)}</b></div>
+    </div>
+    <div class="f-foot f-legend" style="margin-top:12px">
+      <div><span>Budget cả chuyến</span><b>${money(budget)}</b></div>
+      <div><span>Cả chuyến đã chi</span><b>${money(chi)}</b></div>
+      ${tui > 0 ? `<div><span>Trong đó tiền túi</span><b>${money(tui)}</b></div>` : ""}
+      <div><span>Budget còn lại</span><b style="color:${conLai < 0 ? "var(--warn)" : "inherit"}">${money(conLai)}</b></div>
+    </div>`;
 
-  $("#chips").innerHTML = ["Tất cả", ...CATS].map(c =>
-    `<button class="chip ${c === expFilter ? "active" : ""}" role="tab" aria-selected="${c === expFilter}" data-cat="${c}">${c}</button>`).join("");
-  $("#chips").querySelectorAll(".chip").forEach(btn => btn.onclick = () => { expFilter = btn.dataset.cat; expLimit = 8; renderCost(); });
+  /* 2. Góp quỹ: ai chưa đủ lên đầu */
+  const gop = settle.map((r, i) => ({ ...r, i, left: Math.max(0, (r.camKet || 0) - r.nop) }))
+    .sort((a, b) => (b.left > 0) - (a.left > 0) || b.left - a.left || a.i - b.i);
+  $("#gop").innerHTML = gop.map(r => {
+    const pct = r.camKet ? Math.min(100, r.nop / r.camKet * 100) : 100;
+    return `<div class="lrow">
+      <div class="lrow-top"><span class="lrow-name">${esc(r.name)}${keyIcon(r.name)}</span>
+        ${r.left > 0 ? `<span class="pill due">Còn ${money(r.left)}</span>` : `<span class="pill ok">Đủ</span>`}</div>
+      <div class="mbar"><i style="width:0%" data-w="${pct.toFixed(1)}"></i></div>
+      <div class="lrow-val" style="margin-top:5px">Đã góp <b>${money(r.nop)}</b>${r.camKet ? ` / ${money(r.camKet)}` : ""}</div>
+    </div>`;
+  }).join("");
+
+  /* 3. Hạng mục: mỗi mục 1 thanh, mặc định hiện 3 mục chi nhiều nhất */
+  const cats = CATS.map((c, i) => ({ c, i, b: budgetBy[c] || 0, s: spentBy[c] || 0 }))
+    .sort((a, b) => b.s - a.s || b.b - a.b || a.i - b.i);
+  const CAT_SHOWN = 3, catList = catOpen ? cats : cats.slice(0, CAT_SHOWN);
+  $("#chart").innerHTML = catList.map(x => {
+    const over = x.b > 0 && x.s > x.b, pct = x.b ? Math.min(100, x.s / x.b * 100) : (x.s ? 100 : 0);
+    return `<div class="lrow">
+      <div class="lrow-top"><span class="lrow-name">${esc(x.c)}${over ? `<span class="over-tag">${svg(ICON.warn, 11)} Vượt ${money(x.s - x.b)}</span>` : ""}</span>
+        <span class="lrow-val"><b>${money(x.s)}</b> / ${money(x.b)}</span></div>
+      <div class="mbar ${over ? "over" : ""}"><i style="width:0%" data-w="${pct.toFixed(1)}"></i></div>
+    </div>`;
+  }).join("") + (cats.length > CAT_SHOWN ? `<button class="list-more" id="cat-more">${catOpen ? "Thu gọn" : `Xem thêm ${cats.length - CAT_SHOWN} hạng mục`}</button>` : "");
+  const cm = $("#cat-more"); if (cm) cm.onclick = () => { catOpen = !catOpen; renderCost(); };
+
+  /* 4. Khoản chi */
   renderExpenses();
 
-  const tot = k => settle.reduce((a, r) => a + r[k], 0);
-  $("#settle").innerHTML = `
-    <table class="settle">
-      <thead><tr><th>Thành viên</th><th>Đã nộp</th><th>Đã ứng</th><th>Số dư</th></tr></thead>
-      <tbody>${settle.map(r => `
-        <tr>
-          <td><div class="who">${esc(r.name)}${DATA.trip.giuQuy.includes(r.name) ? `<span class="k" title="Giữ quỹ">${svg(ICON.key, 13)}</span>` : ""}</div></td>
-          <td>${money(r.nop)}${r.camKet && r.nop < r.camKet ? `<span class="sub">thiếu ${money(r.camKet - r.nop)}</span>` : ""}</td>
-          <td>${money(r.ung)}</td>
-          <td><span class="bal ${r.du > 0 ? "pos" : r.du < 0 ? "neg" : "zero"}">${r.du > 0 ? "+" : ""}${money(r.du)}</span><span class="sub">chịu ${money(r.chiu)}</span></td>
-        </tr>`).join("")}</tbody>
-      <tfoot><tr><td>Tổng</td><td>${money(tot("nop"))}</td><td>${money(tot("ung"))}</td><td>${money(tot("du"))}</td></tr></tfoot>
-    </table>
-    <p class="settle-note lines"><span>${svg(ICON.key, 12)} giữ quỹ. <span class="nw">Số dư = Đã nộp + Đã ứng − Phần phải chịu</span></span><span><b style="color:var(--good)">Dương</b>: quỹ trả lại cho bạn đó</span><span><b style="color:var(--warn)">Âm</b>: cần nộp thêm</span></p>`;
+  /* 5. Quyết toán: mỗi người 1 dòng kết quả, bấm để xem chi tiết */
+  $("#settle").innerHTML = settle.map(r => {
+    const pill = r.du > 0 ? `<span class="pill ok">Nhận lại ${money(r.du)}</span>`
+               : r.du < 0 ? `<span class="pill due">Nộp thêm ${money(-r.du)}</span>`
+               : `<span class="pill zero">Xong</span>`;
+    return `<div class="lrow qt-row ${qtOpen.has(r.name) ? "open" : ""}" data-name="${esc(r.name)}" role="button" tabindex="0" aria-expanded="${qtOpen.has(r.name)}">
+      <div class="lrow-top"><span class="lrow-name">${esc(r.name)}${keyIcon(r.name)}</span>
+        <span style="display:flex;align-items:center;gap:6px">${pill}<span class="qt-chev">${svg('<path d="m6 9 6 6 6-6"/>', 16)}</span></span></div>
+      <div class="qt-detail">
+        <div><span>Đã nộp quỹ</span><b>${money(r.nop)}</b></div>
+        <div><span>Đã ứng tiền túi</span><b>${money(r.ung)}</b></div>
+        <div><span>Phần phải chịu</span><b>${money(r.chiu)}</b></div>
+      </div>
+    </div>`;
+  }).join("") + `<p class="settle-note lines" style="padding-bottom:10px"><span><span class="nw">Số dư = Đã nộp + Đã ứng − Phần phải chịu</span></span><span><b style="color:var(--good)">Nhận lại</b>: quỹ trả lại cho bạn đó</span><span><b style="color:#7A5418">Nộp thêm</b>: cần đưa thêm vào quỹ</span></p>`;
+  document.querySelectorAll(".qt-row").forEach(row => {
+    const t = () => { const n = row.dataset.name; qtOpen.has(n) ? qtOpen.delete(n) : qtOpen.add(n); row.classList.toggle("open"); row.setAttribute("aria-expanded", row.classList.contains("open")); };
+    row.onclick = t;
+    row.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } };
+  });
 
   requestAnimationFrame(() => requestAnimationFrame(() =>
     document.querySelectorAll("#tab-cost [data-w]").forEach(el => el.style.width = el.dataset.w + "%")));
 }
+function expenseRow(r) {
+  const fund = /quỹ/i.test(r["Nguồn tiền"] || "");
+  const chia = splitNames(r["Chia cho"]);
+  const bill = cell(r["Ghi chú / link bill"]);
+  return `<div class="exp">
+    <div class="exp-ic">${svg(CAT_ICONS[r["Hạng mục"]] || CAT_ICONS["Khác"], 19)}</div>
+    <div style="min-width:0">
+      <div class="exp-desc">${esc(r["Mô tả"])}</div>
+      <div class="exp-meta lines"><span>${ddmm(r._t)} · ${esc(r["Người trả"])} trả</span><span>Chia ${chia.length === DATA.trip.thanhVien.length ? "cả nhóm" : esc(chia.join(", "))}${/^https?:\/\//.test(bill) ? ` · <a href="${esc(bill)}" target="_blank" rel="noopener" style="color:var(--moss-600);font-weight:600">Xem bill</a>` : bill ? " · " + esc(bill) : ""}</span></div>
+    </div>
+    <div class="exp-amt">${money(parseNum(r["Số tiền"]))}<span class="exp-src ${fund ? "src-fund" : "src-own"}">${fund ? "Quỹ" : "Tiền túi"}</span>${r["Hình thức"] ? `<span class="exp-src" style="color:var(--ink-3);font-weight:500">${esc(HINH_THUC[norm(r["Hình thức"])] || r["Hình thức"])}</span>` : ""}</div>
+  </div>`;
+}
 function renderExpenses() {
-  const list = DATA.chiPhi.map((r, i) => ({ ...r, _t: parseDate(r["Ngày"]), _i: i }))
-    .filter(r => expFilter === "Tất cả" || r["Hạng mục"] === expFilter)
-    .sort((a, b) => b._t - a._t || b._i - a._i);
-  const total = list.reduce((a, r) => a + parseNum(r["Số tiền"]), 0);
-  $("#exp-sum").innerHTML = `<span>${list.length} khoản${expFilter !== "Tất cả" ? " · " + expFilter : ""}</span><b>${money(total)}</b>`;
-  if (!list.length) { $("#expenses").innerHTML = `<div class="empty">${DATA.chiPhi.length ? "Chưa có khoản chi nào ở hạng mục này" : "Chưa có khoản chi nào, nhập vào tab Chi phí trên Sheet là trang tự cập nhật"}</div>`; return; }
-  const shown = list.slice(0, expLimit);
-  $("#expenses").innerHTML = shown.map(r => {
-    const fund = /quỹ/i.test(r["Nguồn tiền"] || "");
-    const chia = splitNames(r["Chia cho"]);
-    return `<div class="exp">
-      <div class="exp-ic">${svg(CAT_ICONS[r["Hạng mục"]] || CAT_ICONS["Khác"], 19)}</div>
-      <div style="min-width:0">
-        <div class="exp-desc">${esc(r["Mô tả"])}</div>
-        <div class="exp-meta lines"><span>${ddmm(r._t)} · ${esc(r["Người trả"])} trả${r["Hình thức"] ? " · " + esc(HINH_THUC[norm(r["Hình thức"])] || r["Hình thức"]) : ""}</span><span>Chia ${chia.length === DATA.trip.thanhVien.length ? "cả nhóm" : esc(chia.join(", "))}${/^https?:\/\//.test(cell(r["Ghi chú / link bill"])) ? ` · <a href="${esc(cell(r["Ghi chú / link bill"]))}" target="_blank" rel="noopener" style="color:var(--moss-600);font-weight:600">Xem bill</a>` : cell(r["Ghi chú / link bill"]) ? " · " + esc(r["Ghi chú / link bill"]) : ""}</span></div>
-      </div>
-      <div class="exp-amt">${money(parseNum(r["Số tiền"]))}<span class="exp-src ${fund ? "src-fund" : "src-own"}">${fund ? "Quỹ" : "Tiền túi"}</span></div>
-    </div>`;
-  }).join("") + (list.length > expLimit ? `<button class="more-btn" id="more-btn">Xem thêm ${list.length - expLimit} khoản</button>` : "");
-  const mb = $("#more-btn"); if (mb) mb.onclick = () => { expLimit += 10; renderExpenses(); };
+  const EXP_SHOWN = 3;
+  const all = DATA.chiPhi.map((r, i) => ({ ...r, _t: parseDate(r["Ngày"]), _i: i })).sort((a, b) => b._t - a._t || b._i - a._i);
+  const tools = $("#exp-tools"), box = $("#expenses");
+  if (!all.length) { tools.innerHTML = ""; box.innerHTML = `<div class="empty lines"><span>Chưa có khoản chi nào</span><span>Nhập vào tab Chi phí trên Sheet là trang tự cập nhật</span></div>`; return; }
+  let list = all;
+  if (expAll) {
+    tools.innerHTML = `<div class="chips" role="tablist" aria-label="Lọc theo hạng mục">${["Tất cả", ...CATS].map(c =>
+      `<button class="chip ${c === expFilter ? "active" : ""}" role="tab" aria-selected="${c === expFilter}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+    tools.querySelectorAll(".chip").forEach(b => b.onclick = () => { expFilter = b.dataset.cat; renderExpenses(); });
+    list = all.filter(r => expFilter === "Tất cả" || r["Hạng mục"] === expFilter);
+    const total = list.reduce((a, r) => a + parseNum(r["Số tiền"]), 0);
+    tools.innerHTML += `<div class="exp-sum"><span>${list.length} khoản${expFilter !== "Tất cả" ? " · " + esc(expFilter) : ""}</span><b>${money(total)}</b></div>`;
+  } else { tools.innerHTML = ""; list = all.slice(0, EXP_SHOWN); }
+  box.innerHTML = (list.length ? list.map(expenseRow).join("") : `<div class="empty">Chưa có khoản chi nào ở hạng mục này</div>`)
+    + (all.length > EXP_SHOWN || expAll ? `<button class="list-more" id="exp-more">${expAll ? "Thu gọn" : `Xem tất cả ${all.length} khoản và lọc theo hạng mục`}</button>` : "");
+  const em = $("#exp-more"); if (em) em.onclick = () => { expAll = !expAll; if (!expAll) expFilter = "Tất cả"; renderExpenses(); if (!expAll) $("#blk-exp").scrollIntoView({ behavior: "smooth", block: "start" }); };
 }
 
 /* ============================ TABS ============================ */
