@@ -912,7 +912,7 @@ function renderOverview() {
     </div>` : ""}
     ${(h.mapsUrl || hot.tel) ? `<div class="btn-row">
       ${h.mapsUrl ? `<a class="btn" href="${esc(h.mapsUrl)}" target="_blank" rel="noopener">${svg(ICON.map, 18)} Google Maps</a>` : ""}
-      ${hot.tel ? `<a class="btn ghost" href="tel:${hot.tel}">${svg(HI.phone, 17)} Gọi home</a>` : ""}
+      ${hot.tel ? `<a class="btn" href="tel:${hot.tel}">${svg(HI.phone, 17)} Gọi home</a>` : ""}
     </div>` : ""}
     ${hot.tel ? `<div class="tiny" style="text-align:center;margin-top:8px">Hotline quản lý ${esc(hot.pretty)}</div>` : ""}
     <div id="policy-wrap"></div>`;
