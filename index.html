@@ -23,7 +23,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{
+  body{text-wrap:pretty;
     font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:var(--cream); color:var(--ink); line-height:1.45;
     -webkit-font-smoothing:antialiased; min-height:100vh;
@@ -271,6 +271,8 @@
   .bal.zero{color:var(--ink-2);background:var(--cream-2)}
   .settle tfoot td{font-weight:700;border-top:1.5px solid var(--line)}
   #settle{padding:16px 14px}
+  .settle-note .nw,.nw{white-space:nowrap}
+  .lines > span{display:block}
   .settle-note{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.5}
 
   /* ---------- TAB BAR ---------- */
@@ -600,6 +602,9 @@ const HOUSE_RULES = [
 ];
 const RULES_SHOWN = 3;
 let rulesOpen = false;
+function sentences(text) {
+  return cell(text).split(/(?<=[.!?])\s+/).filter(Boolean).map(x => `<span>${esc(x.replace(/\.$/, ""))}</span>`).join("");
+}
 function fmtPhone(raw) {
   const s = cell(raw), m = s.match(/[\d][\d\s.\-]{7,}\d/);
   if (!m) return { tel: "", pretty: s, note: "" };
@@ -638,7 +643,7 @@ function renderHousePolicy() {
       <div class="tier-bar"><i class="t-green" style="flex:3"></i><i class="t-amber" style="flex:2"></i><i class="t-red" style="flex:1.4"></i><span class="tier-mark" style="left:${Math.min(98, pos).toFixed(1)}%"></span></div>
       <div class="tier-list">
         <div><span class="sw t-green"></span><span><b>Đến ${ddmm(free)}:</b> huỷ miễn phí, hoàn 100% cọc</span></div>
-        <div><span class="sw t-amber"></span><span><b>${ddmm(lossStart)}–${ddmm(day(HOUSE.lossDays))}:</b> huỷ mất 30–70% tiền phòng; đến ${ddmm(move)} vẫn dời ngày được 1 lần</span></div>
+        <div><span class="sw t-amber"></span><span><b>${ddmm(lossStart)}–${ddmm(day(HOUSE.lossDays))}:</b> huỷ mất 30–70% tiền phòng<br>Đến ${ddmm(move)} vẫn dời ngày được 1 lần</span></div>
         <div><span class="sw t-red"></span><span><b>Từ ${ddmm(redStart)}:</b> huỷ mất 100% cọc</span></div>
       </div>
     </div>`;
@@ -907,8 +912,8 @@ function renderOverview() {
     </div>
     ${(h.wifi || h.toiSom || h.wc) ? `<div class="arrive">
       ${h.wifi ? `<div class="arr-row"><span class="ic">${svg(HI.wifi, 20)}</span><div style="flex:1;min-width:0"><div class="t2" style="margin:0">Pass wifi</div><div class="wifi">${esc(h.wifi)}</div></div><button class="copy-btn" id="wifi-copy">Copy</button></div>` : ""}
-      ${h.toiSom ? `<div class="arr-row"><span class="ic">${svg(HI.bag, 20)}</span><div><div class="t1">Tới sớm${h.checkIn ? " trước " + esc(h.checkIn) : ""}</div><div class="t2">${esc(h.toiSom)}</div></div></div>` : ""}
-      ${h.wc ? `<div class="arr-row"><span class="ic">${svg(HI.door, 20)}</span><div><div class="t1">WC chung</div><div class="t2">${esc(h.wc)}</div></div></div>` : ""}
+      ${h.toiSom ? `<div class="arr-row"><span class="ic">${svg(HI.bag, 20)}</span><div><div class="t1">Tới sớm${h.checkIn ? " trước " + esc(h.checkIn) : ""}</div><div class="t2 lines">${sentences(h.toiSom)}</div></div></div>` : ""}
+      ${h.wc ? `<div class="arr-row"><span class="ic">${svg(HI.door, 20)}</span><div><div class="t1">WC chung</div><div class="t2 lines">${sentences(h.wc)}</div></div></div>` : ""}
     </div>` : ""}
     ${(h.mapsUrl || hot.tel) ? `<div class="btn-row">
       ${h.mapsUrl ? `<a class="btn" href="${esc(h.mapsUrl)}" target="_blank" rel="noopener">${svg(ICON.map, 18)} Google Maps</a>` : ""}
@@ -950,7 +955,7 @@ function renderOverview() {
         </div>`).join("")}
     </div>
     <div class="legend-keeper"><span class="key-dot" style="position:static;box-shadow:none;flex:none">${svg(ICON.key, 12)}</span>
-      <span>${t.giuQuy.length ? `<b>${t.giuQuy.join(" và ")}</b> giữ quỹ chung, mọi người chuyển khoản cho ${t.giuQuy.length > 1 ? t.giuQuy.length + " bạn này" : t.giuQuy[0]} nha.` : "Chưa chốt người giữ quỹ."}</span></div>`;
+      <span>${t.giuQuy.length ? `<span class="lines"><span><b>${t.giuQuy.join(" và ")}</b> giữ quỹ chung</span><span>Mọi người chuyển khoản cho ${t.giuQuy.length > 1 ? t.giuQuy.length + " bạn này" : t.giuQuy[0]} nha</span></span>` : "Chưa chốt người giữ quỹ."}</span></div>`;
 }
 function tickCountdown() {
   const t = DATA.trip, n = now();
@@ -1146,7 +1151,7 @@ function renderCost() {
         </tr>`).join("")}</tbody>
       <tfoot><tr><td>Tổng</td><td>${money(tot("nop"))}</td><td>${money(tot("ung"))}</td><td>${money(tot("du"))}</td></tr></tfoot>
     </table>
-    <p class="settle-note">${svg(ICON.key, 12)} giữ quỹ. Số dư = Đã nộp + Đã ứng − Phần phải chịu. <b style="color:var(--good)">Dương</b>: quỹ trả lại cho bạn đó · <b style="color:var(--warn)">Âm</b>: cần nộp thêm.</p>`;
+    <p class="settle-note lines"><span>${svg(ICON.key, 12)} giữ quỹ. <span class="nw">Số dư = Đã nộp + Đã ứng − Phần phải chịu</span></span><span><b style="color:var(--good)">Dương</b>: quỹ trả lại cho bạn đó</span><span><b style="color:var(--warn)">Âm</b>: cần nộp thêm</span></p>`;
 
   requestAnimationFrame(() => requestAnimationFrame(() =>
     document.querySelectorAll("#tab-cost [data-w]").forEach(el => el.style.width = el.dataset.w + "%")));
@@ -1166,7 +1171,7 @@ function renderExpenses() {
       <div class="exp-ic">${svg(CAT_ICONS[r["Hạng mục"]] || CAT_ICONS["Khác"], 19)}</div>
       <div style="min-width:0">
         <div class="exp-desc">${esc(r["Mô tả"])}</div>
-        <div class="exp-meta">${ddmm(r._t)} · ${esc(r["Người trả"])} trả${r["Hình thức"] ? " · " + esc(HINH_THUC[norm(r["Hình thức"])] || r["Hình thức"]) : ""} · chia ${chia.length === DATA.trip.thanhVien.length ? "cả nhóm" : esc(chia.join(", "))}${/^https?:\/\//.test(cell(r["Ghi chú / link bill"])) ? ` · <a href="${esc(cell(r["Ghi chú / link bill"]))}" target="_blank" rel="noopener" style="color:var(--moss-600);font-weight:600">Xem bill</a>` : cell(r["Ghi chú / link bill"]) ? " · " + esc(r["Ghi chú / link bill"]) : ""}</div>
+        <div class="exp-meta lines"><span>${ddmm(r._t)} · ${esc(r["Người trả"])} trả${r["Hình thức"] ? " · " + esc(HINH_THUC[norm(r["Hình thức"])] || r["Hình thức"]) : ""}</span><span>Chia ${chia.length === DATA.trip.thanhVien.length ? "cả nhóm" : esc(chia.join(", "))}${/^https?:\/\//.test(cell(r["Ghi chú / link bill"])) ? ` · <a href="${esc(cell(r["Ghi chú / link bill"]))}" target="_blank" rel="noopener" style="color:var(--moss-600);font-weight:600">Xem bill</a>` : cell(r["Ghi chú / link bill"]) ? " · " + esc(r["Ghi chú / link bill"]) : ""}</span></div>
       </div>
       <div class="exp-amt">${money(parseNum(r["Số tiền"]))}<span class="exp-src ${fund ? "src-fund" : "src-own"}">${fund ? "Quỹ" : "Tiền túi"}</span></div>
     </div>`;
