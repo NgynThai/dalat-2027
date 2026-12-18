@@ -886,7 +886,7 @@ function buildTimeline() {
   }).join("");
   $("#preview-note").innerHTML = NOW_PARAM
     ? `Đang xem thử với giờ giả lập: <b>${esc(NOW_PARAM)}</b>.`
-    : `Mẹo: thêm <code>?now=2027-01-23T10:00</code> vào cuối link để xem thử lúc đang đi.`;
+    : "";
 }
 function fmtDur(ms) {
   const m = Math.round(ms / 6e4);
