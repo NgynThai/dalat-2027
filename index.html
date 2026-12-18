@@ -115,6 +115,38 @@
   .keeper-label{font-size:11px;font-weight:600;color:#8A6A2A;background:#F4EAD3;border-radius:999px;padding:2px 8px}
   .legend-keeper{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 
+  .arrive{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream-2)}
+  .arr-row{display:flex;gap:12px;align-items:flex-start;padding:11px 12px}
+  .arr-row + .arr-row{border-top:1px solid var(--line)}
+  .arr-row .ic{flex:none;color:var(--moss-600);margin-top:1px}
+  .arr-row .t1{font-size:14px;font-weight:700}
+  .arr-row .t2{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:1px}
+  .wifi{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:700;letter-spacing:.04em;word-break:break-all}
+  .copy-btn{flex:none;align-self:center;font-size:12px;font-weight:600;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--moss-700)}
+  .btn-row{display:flex;gap:8px;margin-top:14px}
+  .btn-row .btn{margin-top:0}
+  .btn.ghost{background:transparent;color:var(--moss-700);border:1.5px solid var(--moss-300)}
+  .tier-now{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
+  .tier-now b{color:var(--ink)}
+  .tier-level{font-size:18px;font-weight:800;margin:4px 0 12px}
+  .tier-bar{display:flex;gap:2px;height:10px;position:relative}
+  .tier-bar > i{display:block;height:100%}
+  .tier-bar > i:first-child{border-radius:999px 0 0 999px}
+  .tier-bar > i:nth-child(3){border-radius:0 999px 999px 0}
+  .tier-mark{position:absolute;top:-6px;width:4px;height:22px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--paper);transform:translateX(-50%)}
+  .tier-lbl{display:flex;gap:2px;font-size:11px;color:var(--ink-3);margin-top:6px}
+  .tier-list{margin-top:14px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.45}
+  .tier-list div{display:flex;gap:10px}
+  .tier-list .sw{flex:none;width:11px;height:11px;border-radius:3px;margin-top:4px}
+  .t-green{background:#3F8F5A}.t-amber{background:#D9963A}.t-red{background:#C2553A}
+  .tet-note{margin-top:12px;padding:9px 11px;border-radius:10px;background:#F7EBD3;color:#7A5418;font-size:12.5px;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+  .rule{display:flex;gap:12px;align-items:flex-start;padding:11px 0}
+  .rule + .rule{border-top:1px solid #F0EADB}
+  .rule .ic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--moss-100);color:var(--moss-700);display:grid;place-items:center}
+  .rule .t1{font-size:14.5px;font-weight:700;line-height:1.3;padding-top:2px}
+  .rule .t2{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+  .rule a{color:var(--moss-600);font-weight:600}
+
   /* ---------- TIMELINE ---------- */
   .page-head{padding:calc(22px + env(safe-area-inset-top)) 20px 6px}
   .page-head h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -304,6 +336,8 @@ let DATA = {
 
       <div class="wrap overlap">
         <div class="card" id="stay-card"></div>
+        <div id="policy-wrap"></div>
+        <div id="rules-wrap"></div>
         <div class="section-title">Xe đi · xe về</div>
         <div class="card" id="bus-card" style="padding-top:4px;padding-bottom:4px"></div>
         <div class="section-title">Hội đi chơi</div>
@@ -518,6 +552,101 @@ const ICON = {
   warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'
 };
 
+/* ---------- Homestay Timber: chính sách và nội quy (theo tin nhắn của home) ---------- */
+const HOUSE = {
+  docUrl: "https://docs.google.com/document/d/1-37ZOiSLgSfhdI0mdTiI-4j_Golio_bHGfhplA6sATQ/edit",
+  freeDays: 14,      // huỷ trước >= 14 ngày: miễn phí
+  moveDays: 10,      // dời ngày khi còn >= 10 ngày: giữ cọc, dời 1 lần
+  lossDays: 7,       // còn 7–13 ngày: mất 30–70%; dưới 7 ngày: mất 100% cọc
+  hideAfterDays: 6   // ẩn phần huỷ/dời từ sau ngày (nhận phòng − 6), tức sau 16/01
+};
+const HI = {
+  wifi: '<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/>',
+  bag: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/>',
+  door: '<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="14.5" cy="12" r=".8"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  shoe: '<path d="M3 16h18v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 16V9l4 1 3 3 6 1a4 4 0 0 1 4 2"/><path d="M4 4l16 16"/>',
+  smoke: '<path d="M3 14h13v4H3z"/><path d="M19 14v4M17 8a2 2 0 0 0 0-4M20 8a3 3 0 0 0-3-3"/><path d="M3 3l18 18"/>',
+  fire: '<path d="M12 22a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6z"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-2-4.5"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  sofa: '<path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>',
+  warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'
+};
+const HOUSE_RULES = [
+  { ic: "moon",  t1: "Nhỏ tiếng sau 22h", t2: "Không loa kẹo kéo, không hát karaoke" },
+  { ic: "shoe",  t1: "Không mang dép riêng vào nhà" },
+  { ic: "smoke", t1: "Hút thuốc chỉ dưới sân", t2: "Không hút trong phòng" },
+  { ic: "fire",  t1: "Bếp, khu nướng, đốt lửa dùng thoải mái", t2: "Dùng xong nhớ dọn dẹp cho nhóm sau" },
+  { ic: "users", t1: "Có bạn ghé chơi thì báo home trước", t2: "Ngủ lại qua đêm phải đăng ký với home và trả phí" },
+  { ic: "bell",  t1: "Không có lễ tân 24/24", t2: "Không dọn phòng mỗi ngày, cần dọn thì nhắn riêng home" },
+  { ic: "clock", t1: "Check-out sớm vẫn trả 70%", t2: "Tính trên tiền các đêm còn lại" },
+  { ic: "sofa",  t1: "Giữ gìn đồ đạc trong phòng", link: true }
+];
+const RULES_SHOWN = 3;
+let rulesOpen = false;
+function fmtPhone(raw) {
+  const s = cell(raw), m = s.match(/[\d][\d\s.\-]{7,}\d/);
+  if (!m) return { tel: "", pretty: s, note: "" };
+  let d = m[0].replace(/\D/g, "");
+  if (d.length === 9 && /^[35789]/.test(d)) d = "0" + d;
+  const pretty = d.length === 10 ? `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}` : m[0];
+  const note = s.replace(m[0], "").replace(/^[\s()\-–·]+|[\s()\-–·]+$/g, "");
+  return { tel: d, pretty, note };
+}
+function copyText(btn, text) {
+  const done = () => { btn.textContent = "Đã copy"; setTimeout(() => { btn.textContent = "Copy"; }, 1800); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
+  else fallback();
+  function fallback() {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Bấm giữ để copy"; }
+    ta.remove();
+  }
+}
+function renderHousePolicy() {
+  const checkin = parseDate(DATA.trip.tuNgay);
+  const day = n => new Date(checkin.getTime() - n * 864e5);
+  const today = parseDate(ddmmyyyy(now()));
+  const left = Math.round((checkin - today) / 864e5);
+  const wrap = $("#policy-wrap");
+  if (left < HOUSE.hideAfterDays) { wrap.innerHTML = ""; return; }
+  const free = day(HOUSE.freeDays), move = day(HOUSE.moveDays), lossStart = day(HOUSE.freeDays - 1), redStart = day(HOUSE.lossDays - 1);
+  let level, color, pos;
+  if (left >= HOUSE.freeDays) { level = "huỷ miễn phí"; color = "#2F7A4A"; pos = Math.max(4, 3 / 6.4 * 100 * (1 - Math.min(left - HOUSE.freeDays, 30) / 30)); }
+  else if (left >= HOUSE.lossDays) { level = "huỷ mất 30–70%"; color = "#A86A16"; pos = (3 + 2 * (HOUSE.freeDays - 1 - left) / (HOUSE.freeDays - HOUSE.lossDays)) / 6.4 * 100; }
+  else { level = "huỷ mất 100% cọc"; color = "#A9452D"; pos = (5 + 1.4 * (HOUSE.lossDays - 1 - left) / HOUSE.lossDays) / 6.4 * 100; }
+  wrap.innerHTML = `<div class="section-title">Huỷ / dời phòng</div>
+    <div class="card">
+      <div class="tier-now"><span style="width:8px;height:8px;border-radius:50%;background:${color}"></span><span>Hôm nay còn <b>${left} ngày</b> tới ngày nhận phòng</span></div>
+      <div class="tier-level" style="color:${color}">Đang ở mức: ${level}${left >= HOUSE.lossDays && left < HOUSE.freeDays && left >= HOUSE.moveDays ? `<div style="font-size:13px;font-weight:600;margin-top:2px">Vẫn dời ngày được 1 lần tới hết ${ddmm(move)}, giữ cọc</div>` : ""}</div>
+      <div class="tier-bar"><i class="t-green" style="flex:3"></i><i class="t-amber" style="flex:2"></i><i class="t-red" style="flex:1.4"></i><span class="tier-mark" style="left:${Math.min(98, pos).toFixed(1)}%"></span></div>
+      <div class="tier-lbl"><div style="flex:3">Đến ${ddmm(free)}</div><div style="flex:2">${ddmm(lossStart)}–${ddmm(day(HOUSE.lossDays))}</div><div style="flex:1.4">Từ ${ddmm(redStart)}</div></div>
+      <div class="tier-list">
+        <div><span class="sw t-green"></span><span><b>Đến ${ddmm(free)}:</b> huỷ miễn phí, hoàn 100% cọc</span></div>
+        <div><span class="sw t-amber"></span><span><b>${ddmm(lossStart)}–${ddmm(day(HOUSE.lossDays))}:</b> huỷ mất 30–70% tiền phòng. Đến ${ddmm(move)} vẫn dời ngày được 1 lần, giữ cọc</span></div>
+        <div><span class="sw t-red"></span><span><b>Từ ${ddmm(redStart)}:</b> huỷ mất 100% cọc</span></div>
+      </div>
+      <div class="tet-note">${svg(HI.warn, 15)}<span>Giai đoạn lễ tết: home không hoàn, không đổi, không huỷ booking.</span></div>
+    </div>`;
+}
+function renderHouseRules() {
+  const list = rulesOpen ? HOUSE_RULES : HOUSE_RULES.slice(0, RULES_SHOWN);
+  $("#rules-wrap").innerHTML = `<div class="section-title">Ở Timber nhớ nha</div>
+    <div class="card" style="padding-top:6px;padding-bottom:10px">
+      ${list.map(r => `<div class="rule"><div class="ic">${svg(HI[r.ic], 18)}</div><div>
+        <div class="t1">${esc(r.t1)}</div>
+        ${r.t2 ? `<div class="t2">${esc(r.t2)}</div>` : ""}
+        ${r.link ? `<div class="t2">Làm hư đồ phải đền, <a href="${HOUSE.docUrl}" target="_blank" rel="noopener">xem bảng giá của home</a></div>` : ""}
+      </div></div>`).join("")}
+      <button class="more-btn" id="rules-toggle">${rulesOpen ? "Thu gọn" : `Xem thêm ${HOUSE_RULES.length - RULES_SHOWN} lưu ý`}</button>
+    </div>`;
+  $("#rules-toggle").onclick = () => { rulesOpen = !rulesOpen; renderHouseRules(); if (!rulesOpen) $("#rules-wrap").scrollIntoView({ behavior: "smooth", block: "start" }); };
+}
+
 function parseNum(v) {
   if (typeof v === "number") return v;
   const raw = String(v ?? "").trim();
@@ -656,6 +785,7 @@ async function loadAll() {
     ve: { ...splitXe(info("Nhà xe về / giờ xe")), ngay: ddmm(parseDate(T.denNgay)) }
   };
   T.lienHe = info("Liên hệ khẩn");
+  Object.assign(T.homestay, { hotline: info("Hotline homestay"), wifi: info("Pass wifi"), toiSom: info("Tới sớm"), wc: info("WC chung") });
 
   /* --- Lịch trình & Chi phí: bỏ dòng trống --- */
   DATA.lichTrinh = lt.filter(r => firstDate(r["Ngày"]) && cell(r["Hoạt động"]));
@@ -756,7 +886,7 @@ function renderOverview() {
   $("#hero-dates").textContent = `${WEEKDAYS[vnParts(s).wd]} ${ddmm(s)} – ${WEEKDAYS[vnParts(e).wd]} ${ddmm(e)}/${vnParts(e).y} · lên xe tối ${ddmm(new Date(t.khoiHanh))}`;
   $("#hero-eyebrow").textContent = t.ten;
 
-  const h = t.homestay;
+  const h = t.homestay, hot = fmtPhone(h.hotline);
   $("#stay-card").innerHTML = `
     <div class="stay-head">
       <div class="icon-badge">${svg(CAT_ICONS["Lưu trú"], 22)}</div>
@@ -770,7 +900,19 @@ function renderOverview() {
       <div class="kv"><div class="k">Check-in</div><div class="v num">${esc(h.checkIn || "Chưa chốt")} <span class="tiny">· ${esc(h.ngayCheckIn)}</span></div></div>
       <div class="kv"><div class="k">Check-out</div><div class="v num">${esc(h.checkOut || "Chưa chốt")} <span class="tiny">· ${esc(h.ngayCheckOut)}</span></div></div>
     </div>
-    ${h.mapsUrl ? `<a class="btn" href="${esc(h.mapsUrl)}" target="_blank" rel="noopener">${svg(ICON.map, 18)} Mở Google Maps</a>` : ""}`;
+    ${(h.wifi || h.toiSom || h.wc) ? `<div class="arrive">
+      ${h.wifi ? `<div class="arr-row"><span class="ic">${svg(HI.wifi, 20)}</span><div style="flex:1;min-width:0"><div class="t2" style="margin:0">Pass wifi</div><div class="wifi">${esc(h.wifi)}</div></div><button class="copy-btn" id="wifi-copy">Copy</button></div>` : ""}
+      ${h.toiSom ? `<div class="arr-row"><span class="ic">${svg(HI.bag, 20)}</span><div><div class="t1">Tới sớm${h.checkIn ? " trước " + esc(h.checkIn) : ""}</div><div class="t2">${esc(h.toiSom)}</div></div></div>` : ""}
+      ${h.wc ? `<div class="arr-row"><span class="ic">${svg(HI.door, 20)}</span><div><div class="t1">WC chung</div><div class="t2">${esc(h.wc)}</div></div></div>` : ""}
+    </div>` : ""}
+    ${(h.mapsUrl || hot.tel) ? `<div class="btn-row">
+      ${h.mapsUrl ? `<a class="btn" href="${esc(h.mapsUrl)}" target="_blank" rel="noopener">${svg(ICON.map, 18)} Google Maps</a>` : ""}
+      ${hot.tel ? `<a class="btn ghost" href="tel:${hot.tel}">${svg(HI.phone, 17)} Gọi home</a>` : ""}
+    </div>` : ""}
+    ${hot.tel ? `<div class="tiny" style="text-align:center;margin-top:8px">Hotline quản lý ${esc(hot.pretty)}</div>` : ""}`;
+  const wc = $("#wifi-copy"); if (wc) wc.onclick = () => copyText(wc, h.wifi);
+  renderHousePolicy();
+  renderHouseRules();
 
   const busRow = (x, label, back) => `
     <div class="bus">
@@ -784,13 +926,11 @@ function renderOverview() {
       </div>
     </div>`;
   $("#bus-card").innerHTML = busRow(t.xe.di, "Đi", false) + busRow(t.xe.ve, "Về", true);
-  const phone = cell(t.lienHe), digits = phone.replace(/\D/g, "");
-  const tel = digits.length === 9 && /^[35789]/.test(digits) ? "0" + digits : digits;
-  const pretty = tel.length === 10 ? `${tel.slice(0, 4)} ${tel.slice(4, 7)} ${tel.slice(7)}` : phone;
+  const phone = cell(t.lienHe), { tel, pretty, note } = fmtPhone(phone);
   $("#contact-wrap").innerHTML = phone ? `<div class="section-title">Liên hệ khẩn</div>
     <div class="card" style="display:flex;align-items:center;gap:14px">
       <div class="icon-badge">${svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 20)}</div>
-      <div style="flex:1;min-width:0"><div class="tiny">Gọi khi cần gấp</div><div style="font-size:18px;font-weight:800" class="num">${esc(pretty)}</div></div>
+      <div style="flex:1;min-width:0"><div class="tiny">Gọi khi cần gấp${note ? " · " + esc(note) : ""}</div><div style="font-size:18px;font-weight:800" class="num">${esc(pretty)}</div></div>
       ${tel ? `<a class="btn" style="width:auto;margin:0;padding:10px 16px" href="tel:${tel}">Gọi</a>` : ""}
     </div>` : "";
 
